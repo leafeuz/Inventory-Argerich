@@ -1,6 +1,6 @@
 // Service worker: guarda la app en el teléfono para que abra sin señal.
 // Subir VERSION cada vez que cambie un archivo de la app.
-var VERSION = 'inv-v2-1';
+var VERSION = 'inv-v2-2';
 var ARCHIVOS = [
   './', 'index.html', 'app.js', 'app.css', 'config.js', 'manifest.webmanifest',
   'logoargerich.jpeg', 'icon-192.png', 'icon-512.png', 'vendor/html5-qrcode-2.3.8.min.js'
