@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -18,7 +19,7 @@
   <header class="top">
     <img src="logoargerich.jpeg" class="logo" alt="">
     <div class="top-title">Patología Argerich</div>
-    <button id="sync-badge" class="badge" type="button">…</button>
+    <button id="sync-badge" class="badge" type="button" aria-live="polite">…</button>
     <button id="user-chip" class="chip" type="button">—</button>
   </header>
 
@@ -26,11 +27,13 @@
     <!-- INICIO -->
     <section id="view-inicio" class="view active">
       <button id="btn-scan" class="btn-scan" type="button">
-        <svg viewBox="0 0 24 24" class="ico"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
         Escanear
       </button>
+      <div id="home-banner"></div>
       <div class="search">
-        <input id="q" type="search" placeholder="Buscar por nombre o código" autocomplete="off" autocorrect="off" spellcheck="false">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar por nombre o código" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar producto">
       </div>
       <ul id="results" class="list"></ul>
       <p id="catalog-info" class="muted small center"></p>
@@ -38,6 +41,7 @@
 
     <!-- REPONER -->
     <section id="view-reponer" class="view">
+      <div id="rep-banner"></div>
       <h2>Para reponer</h2>
       <p class="muted small">Productos con stock en o por debajo del mínimo. El mínimo se carga en la planilla (columna Mínimo).</p>
       <ul id="reponer-list" class="list"></ul>
@@ -46,6 +50,7 @@
 
     <!-- HISTORIAL -->
     <section id="view-historial" class="view">
+      <div id="hist-banner"></div>
       <h2>Mis movimientos</h2>
       <p class="muted small">Últimos registrados desde este teléfono.</p>
       <ul id="hist-list" class="list"></ul>
@@ -53,22 +58,25 @@
   </main>
 
   <nav class="tabs">
-    <button data-view="inicio" class="tab active" type="button">Inicio</button>
-    <button data-view="reponer" class="tab" type="button">Reponer <span id="rep-count" class="count"></span></button>
-    <button data-view="historial" class="tab" type="button">Historial <span id="hist-count" class="count"></span></button>
+    <button data-view="inicio" class="tab active" type="button">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Inicio</button>
+    <button data-view="reponer" class="tab" type="button">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Reponer<span id="rep-count" class="count"></span></button>
+    <button data-view="historial" class="tab" type="button">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historial<span id="hist-count" class="count"></span></button>
   </nav>
 
   <!-- ESCÁNER -->
   <div id="scanner" class="overlay hidden">
     <div id="reader"></div>
-    <p id="scan-msg" class="scan-msg">Apuntá al código</p>
+    <p id="scan-msg" class="scan-msg" aria-live="polite">Abriendo cámara…</p>
     <button id="btn-scan-close" class="btn btn-light" type="button">Cancelar</button>
   </div>
 
   <!-- HOJA DE PRODUCTO -->
   <div id="sheet" class="overlay sheet-wrap hidden">
     <div class="sheet">
-      <button class="sheet-x" id="sheet-x" type="button" aria-label="Cerrar">×</button>
+      <button class="sheet-x" id="sheet-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div id="sheet-body"></div>
     </div>
   </div>
@@ -82,7 +90,7 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="vendor/html5-qrcode-2.3.8.min.js" defer></script>
   <script src="config.js"></script>
