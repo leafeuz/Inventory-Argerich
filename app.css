@@ -10,7 +10,7 @@
   --rojo: #c2282e; --rojo-claro: #fbe9e9; --ambar: #a85a06; --ambar-claro: #fcf0df; --verde: #1f7a46; --verde-claro: #e5f2ea;
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
-  --top-h: 64px; --tabs-h: 58px; --fab-h: 60px;
+  --top-h: 68px; --tabs-h: 50px; --fab-h: 60px;
   --tap: 44px; --tap-main: 60px; --r: 14px;
   --mono: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", monospace;
 }
@@ -42,9 +42,9 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -.01em; margin: 4px 0 6p
 /* ---------- barra superior ---------- */
 .top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
   height: calc(var(--top-h) + var(--safe-t));
-  padding: var(--safe-t) calc(16px + var(--safe-r)) 0 calc(16px + var(--safe-l));
-  background: rgba(242,243,244,.9); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
-  border-bottom: 1px solid transparent; }
+  padding: calc(var(--safe-t) + 6px) calc(16px + var(--safe-r)) 0 calc(16px + var(--safe-l));
+  /* Fondo sólido, sin backdrop-filter: en iPhone el desenfoque del vidrio pisaba el borde superior del título. */
+  background: var(--bg); border-bottom: 1px solid transparent; }
 .logo { width: 40px; height: 40px; border-radius: 11px; object-fit: contain; flex: none; background: #fff; border: 1px solid var(--borde); padding: 2px; }
 .top-title { flex: 1; min-width: 0; line-height: 1.2; }
 .top-title b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -114,13 +114,12 @@ body.no-fab .fab { display: none; }
 
 /* ---------- pestañas ---------- */
 .tabs { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: flex;
-  background: rgba(242,243,244,.92); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
-  border-top: 1px solid var(--borde); padding: 0 var(--safe-r) var(--safe-b) var(--safe-l); }
-.tab { flex: 1; height: var(--tabs-h); border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: #f7f8f8; border-top: 1px solid var(--borde); padding: 0 var(--safe-r) var(--safe-b) var(--safe-l); }
+.tab { flex: 1; height: var(--tabs-h); border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 6px 0 0; gap: 2px;
   font-size: 11px; font-weight: 500; color: var(--mute); position: relative; }
-.tab .ico { width: 25px; height: 25px; }
+.tab .ico { width: 24px; height: 24px; }
 .tab.active { color: var(--acc); }
-.count:not(:empty) { position: absolute; top: 4px; left: calc(50% + 7px); min-width: 18px; padding: 0 5px; border-radius: 9px;
+.count:not(:empty) { position: absolute; top: 2px; left: calc(50% + 7px); min-width: 18px; padding: 0 5px; border-radius: 9px;
   background: var(--ambar); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
 #hist-count:not(:empty) { background: var(--rojo); }
 
