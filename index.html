@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Argerich">
-  <meta name="theme-color" content="#0052a4">
+  <meta name="theme-color" content="#f2f3f4">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="logoargerich.jpeg">
   <link rel="icon" type="image/jpeg" href="logoargerich.jpeg">
@@ -18,23 +18,25 @@
 <body>
   <header class="top">
     <img src="logoargerich.jpeg" class="logo" alt="">
-    <div class="top-title">Patología Argerich</div>
-    <button id="sync-badge" class="badge" type="button" aria-live="polite">…</button>
-    <button id="user-chip" class="chip" type="button">—</button>
+    <div class="top-title"><b>Patología Argerich</b><span>Inventario de insumos</span></div>
+    <button id="user-chip" class="avatar" type="button" aria-label="Cambiar usuario">?</button>
   </header>
 
   <main>
     <!-- INICIO -->
     <section id="view-inicio" class="view active">
-      <button id="btn-scan" class="btn-scan" type="button">
-        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
-        Escanear
-      </button>
+      <div class="stats">
+        <button type="button" class="stat" id="st-prod" data-go="inicio"><span class="v" id="st-prod-v">–</span><span class="l">productos</span></button>
+        <button type="button" class="stat" id="st-rep" data-go="reponer"><span class="v" id="st-rep-v">–</span><span class="l">para reponer</span></button>
+        <button type="button" id="sync-badge" class="stat sync" aria-live="polite">…</button>
+      </div>
       <div id="home-banner"></div>
       <div class="search">
         <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar por nombre o código" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar producto">
+        <input id="q" type="search" placeholder="Buscar producto o código" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar producto">
       </div>
+      <div id="chips" class="chips"></div>
+      <div id="list-label" class="section-label"></div>
       <ul id="results" class="list"></ul>
       <p id="catalog-info" class="muted small center"></p>
     </section>
@@ -42,24 +44,34 @@
     <!-- REPONER -->
     <section id="view-reponer" class="view">
       <div id="rep-banner"></div>
-      <h2>Para reponer</h2>
-      <p class="muted small">Productos con stock en o por debajo del mínimo. El mínimo se carga en la planilla (columna Mínimo).</p>
-      <ul id="reponer-list" class="list"></ul>
+      <h1 class="v-title">Reponer</h1>
+      <p class="muted small">Stock en o por debajo del mínimo (columna Mínimo de la planilla).</p>
+      <div id="rep-sum" class="pills"></div>
+      <div id="reponer-list"></div>
       <label class="toggle"><input type="checkbox" id="chk-agotados"> Mostrar también agotados sin mínimo</label>
     </section>
 
     <!-- HISTORIAL -->
     <section id="view-historial" class="view">
       <div id="hist-banner"></div>
-      <h2>Mis movimientos</h2>
-      <p class="muted small">Últimos registrados desde este teléfono.</p>
+      <h1 class="v-title">Historial</h1>
+      <p class="muted small">Últimos movimientos registrados desde este teléfono.</p>
       <ul id="hist-list" class="list"></ul>
     </section>
   </main>
 
+  <button id="btn-scan" class="fab" type="button">
+    <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>
+    Escanear
+  </button>
+  <button id="btn-share" class="fab fab-light hidden" type="button">
+    <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+    Compartir pedido
+  </button>
+
   <nav class="tabs">
     <button data-view="inicio" class="tab active" type="button">
-      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Inicio</button>
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Inicio</button>
     <button data-view="reponer" class="tab" type="button">
       <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Reponer<span id="rep-count" class="count"></span></button>
     <button data-view="historial" class="tab" type="button">
@@ -68,9 +80,17 @@
 
   <!-- ESCÁNER -->
   <div id="scanner" class="overlay hidden">
+    <div class="scan-top">
+      <button id="btn-scan-close" class="cbtn" type="button"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button>
+      <div class="scan-top-r">
+        <button id="btn-manual" class="cbtn" type="button"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Escribir código</button>
+        <button id="btn-torch" class="cbtn sq hidden" type="button" aria-label="Linterna"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M9 2h6l-1 7h4l-8 13 2-9H8z"/></svg></button>
+      </div>
+    </div>
     <div id="reader"></div>
     <p id="scan-msg" class="scan-msg" aria-live="polite">Abriendo cámara…</p>
-    <button id="btn-scan-close" class="btn btn-light" type="button">Cancelar</button>
+    <div id="scan-card" class="scan-card hidden"></div>
+    <label class="scan-cont"><span>Escaneo continuo: la cámara sigue abierta</span><input type="checkbox" id="chk-continuo" class="switch"></label>
   </div>
 
   <!-- HOJA DE PRODUCTO -->
